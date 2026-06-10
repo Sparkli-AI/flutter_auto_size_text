@@ -21,6 +21,10 @@ typedef AutoSizePlaceholderDimensionsBuilder = PlaceholderDimensions? Function(
 /// overflows anyway, you should check if the parent widget actually constraints
 /// the size of this
 class AutoSizeText extends StatelessWidget {
+  /// The default font size used when no explicit or inherited font size is
+  /// available.
+  static const double defaultFontSize = 14.0;
+
   /// {@template auto_size_text.textKey}
   /// Sets the key for the resulting [Text]
   ///
@@ -254,8 +258,9 @@ class AutoSizeText extends StatelessWidget {
       style: style,
       builder: (context, scale, groupMaxFontSize, overflow) {
         overflowCallback?.call(overflow);
-        final fontSize =
-            span.style?.fontSize ?? style?.fontSize ?? _kDefaultFontSize;
+        final fontSize = span.style?.fontSize ??
+            style?.fontSize ??
+            AutoSizeText.defaultFontSize;
         final scaledFontSize = fontSize * scale;
         final adjustedScale =
             groupMaxFontSize != null && scaledFontSize > groupMaxFontSize

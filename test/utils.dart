@@ -2,10 +2,12 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_auto_size_text/flutter_auto_size_text.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-double effectiveFontSize(RichText text) =>
-    text.textScaler.scale(text.text.style?.fontSize ?? 14);
+double effectiveFontSize(RichText text) => text.textScaler.scale(
+      text.text.style?.fontSize ?? AutoSizeText.defaultFontSize,
+    );
 
 bool doesTextFit(
   Text text, [

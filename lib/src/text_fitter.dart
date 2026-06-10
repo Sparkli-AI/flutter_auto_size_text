@@ -1,7 +1,5 @@
 part of '../flutter_auto_size_text.dart';
 
-const _kDefaultFontSize = 14;
-
 class TextFitter {
   TextFitter({
     required this.text,
@@ -49,7 +47,7 @@ class TextFitter {
       _longestWordWidth = longestWordWidth;
     }
 
-    final fontSize = text.style?.fontSize ?? _kDefaultFontSize;
+    final fontSize = text.style?.fontSize ?? AutoSizeText.defaultFontSize;
     final presetFontSizes = this.presetFontSizes?.reversed.toList();
     if (presetFontSizes == null) {
       final defaultFontSize = fontSize.clamp(minFontSize, maxFontSize);
@@ -168,7 +166,8 @@ class TextFitter {
 
   List<PlaceholderDimensions>? _placeholderDimensions(double scale) {
     final dimensions = <PlaceholderDimensions>[];
-    final fontSize = (text.style?.fontSize ?? _kDefaultFontSize) * scale;
+    final fontSize =
+        (text.style?.fontSize ?? AutoSizeText.defaultFontSize) * scale;
     var index = 0;
 
     text.visitChildren((span) {

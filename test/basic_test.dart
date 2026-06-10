@@ -24,6 +24,10 @@ void main() {
     );
   });
 
+  test('Exposes default font size', () {
+    expect(AutoSizeText.defaultFontSize, 14.0);
+  });
+
   testWidgets('Uses style fontSize', (tester) async {
     await pumpAndExpectFontSize(
       tester: tester,

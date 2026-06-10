@@ -129,7 +129,8 @@ class _RenderAutoSize extends RenderBox
       _previousTextScaleFactor = result.scale;
       _previousOverflow = result.overflow;
       _needsBuild = false;
-      final fontSize = _fitter.text.style?.fontSize ?? _kDefaultFontSize;
+      final fontSize =
+          _fitter.text.style?.fontSize ?? AutoSizeText.defaultFontSize;
       final maxPossibleFontSize = fontSize * result.scale;
       onMaxPossibleFontSizeChanged?.call(maxPossibleFontSize);
       invokeLayoutCallback((_) =>

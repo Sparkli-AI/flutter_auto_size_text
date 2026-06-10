@@ -117,7 +117,9 @@ class _AutoSizeBuilderState extends State<_AutoSizeBuilder> {
       );
     }
     if (effectiveTextStyle.fontSize == null) {
-      effectiveTextStyle = effectiveTextStyle.copyWith(fontSize: 14);
+      effectiveTextStyle = effectiveTextStyle.copyWith(
+        fontSize: AutoSizeText.defaultFontSize,
+      );
     }
     final text = TextSpan(
       text: widget.text.text,
